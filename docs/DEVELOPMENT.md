@@ -189,3 +189,10 @@ MDL_SPOTIFY_PARSER=musicfab ./.build/debug/mdl-smoke spotify-track 4cOdK2wGLETKB
 榜单 ID 可用：`kuwo-hot`、`kuwo-new`、`kuwo-rising`、`netease-hot`、`netease-rising`、`kugou-top500`、`qq-hot`、`qq-new`、`qq-rising`、`apple-us`、`spotify-global`、`spotify-us`、`spotify-uk`、`spotify-jp`、`qishui-hot`、`qishui-new`、`qishui-global`、`audius-trending`。
 
 `netradio` 的分类 ID 可用：`pop`、`chinese`、`rock`、`electronic`、`hiphop`、`jazz`、`classical`、`chillout`，不带参数时会列出全部分类。
+
+## 发布 macOS 通用版
+
+1. 在干净的公开分支上更新 `scripts/Info.plist` 中的版本号和构建号，更新 README 下载链接、验证示例和 `CHANGELOG.md`。
+2. 将提交推送至 `main`，核对远端提交后，再为同一提交推送匹配的 `v主版本.次版本.补丁版本` 标签。推送标签会触发 [Release macOS](../.github/workflows/release.yml)。
+3. 工作流执行测试、双架构打包和解压验证，为 ZIP 和校验文件签发构建来源证明，并在发布前校验工作流、标签和提交。发布使用内置的 GitHub 令牌，无需保存个人访问令牌。
+4. 发布后按 [README](../README.md#验证下载来源) 下载并验证附件。可追加 `--source-digest` 指定完整提交哈希，或用 `--bundle` 指定 Release 随附的 Sigstore 证明文件。

@@ -8,13 +8,27 @@
 
 ## 下载与安装
 
-[下载铃豆 1.0.0 通用版 ZIP](https://github.com/jShi-git/music-player/releases/download/v1.0.0/LingDou-1.0.0-macOS-universal.zip) · [发布说明与校验文件](https://github.com/jShi-git/music-player/releases/latest)
+[下载铃豆 1.0.1 通用版 ZIP](https://github.com/jShi-git/music-player/releases/download/v1.0.1/LingDou-1.0.1-macOS-universal.zip) · [发布说明与校验文件](https://github.com/jShi-git/music-player/releases/latest)
 
 1. 解压 ZIP，将「铃豆.app」拖入「应用程序」，双击打开。无需安装 Xcode、Python 或 Homebrew。
-2. 此版本采用本地临时签名，未经 Apple 公证。若提示无法验证开发者，请先核对下载来源和 SHA-256。确认可信后，在「系统设置 → 隐私与安全性」下方点击「仍要打开」并确认。[Apple 首次打开说明](https://support.apple.com/zh-cn/102445)
+2. 此版本采用临时签名，未经 Apple 公证。若提示无法验证开发者，请先核对下载来源和 SHA-256。确认可信后，在「系统设置 → 隐私与安全性」下方点击「仍要打开」并确认。[Apple 首次打开说明](https://support.apple.com/zh-cn/102445)
 3. 若提示文件损坏、包含恶意软件或校验不符，请停止安装。单位管理的 Mac 可能不允许手动放行。
 
 适用于 macOS 14 及以上的 Apple Silicon 和 Intel Mac。FFmpeg 为可选组件。
+
+### 验证下载来源
+
+从 v1.0.1 开始，[GitHub Actions](https://github.com/jShi-git/music-player/actions/workflows/release.yml) 从版本标签构建通用版，并为 ZIP 和校验文件生成[来源证明](https://github.com/jShi-git/music-player/attestations)。这项证明可核对构建仓库、工作流和版本，不能代替 Apple 公证。
+
+下载 ZIP 和同名的 `.sha256` 文件后，在下载目录运行以下命令。第二条命令需要已登录的 [GitHub CLI](https://cli.github.com/)。
+
+```bash
+shasum -a 256 -c LingDou-1.0.1-macOS-universal.zip.sha256
+gh attestation verify LingDou-1.0.1-macOS-universal.zip \
+  --repo jShi-git/music-player --source-ref refs/tags/v1.0.1 \
+  --signer-workflow jShi-git/music-player/.github/workflows/release.yml \
+  --deny-self-hosted-runners
+```
 
 ## 界面预览
 
